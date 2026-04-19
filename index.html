@@ -2,54 +2,103 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>My TV Launcher</title>
+<title>TV Launcher</title>
+
 <style>
 body {
-  background: #0d0d0d;
-  color: white;
+  margin: 0;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
   font-family: Arial;
-  text-align: center;
+  color: white;
 }
+
 h1 {
-  margin-top: 40px;
+  text-align: center;
+  margin: 30px 0;
 }
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  padding: 40px;
-}
-.btn {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
   padding: 30px;
-  background: #1f1f1f;
-  border-radius: 15px;
+}
+
+.tile {
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  font-size: 20px;
+  transition: 0.2s;
+  outline: none;
+}
+
+.tile:focus {
+  transform: scale(1.1);
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 20px #00c3ff;
+}
+
+a {
   text-decoration: none;
   color: white;
-  font-size: 20px;
 }
-.btn:hover {
-  background: #333;
+
+.icon {
+  font-size: 50px;
+  margin-bottom: 10px;
 }
 </style>
 </head>
 
 <body>
 
-<h1>📺 Мой лаунчер</h1>
+<h1>📺 My TV Launcher</h1>
 
 <div class="grid">
 
-<a class="btn" href="intent://youtube#Intent;package=com.google.android.youtube;end;">📺 YouTube</a>
+<a href="intent://youtube#Intent;package=com.google.android.youtube;end;">
+  <div class="tile" tabindex="1">
+    <div class="icon">📺</div>
+    YouTube
+  </div>
+</a>
 
-<a class="btn" href="intent://youtube_kids#Intent;package=com.google.android.apps.youtube.kids;end;">👶 YouTube Kids</a>
+<a href="intent://youtube_kids#Intent;package=com.google.android.apps.youtube.kids;end;">
+  <div class="tile" tabindex="2">
+    <div class="icon">👶</div>
+    YouTube Kids
+  </div>
+</a>
 
-<a class="btn" href="intent://ottplay#Intent;package=com.ottplay.foss;end;">📡 OTT-Play FOSS</a>
+<a href="intent://ottplay#Intent;package=com.ottplay.foss;end;">
+  <div class="tile" tabindex="3">
+    <div class="icon">📡</div>
+    OTT-Play
+  </div>
+</a>
 
-<a class="btn" href="intent://drmplay#Intent;package=ru.drmplay.app;end;">🔐 DRM-Play</a>
+<a href="intent://drmplay#Intent;package=ru.drmplay.app;end;">
+  <div class="tile" tabindex="4">
+    <div class="icon">🔐</div>
+    DRM Play
+  </div>
+</a>
 
-<a class="btn" href="intent://lampa#Intent;package=ru.lampa.browser;end;">🎬 Lampa</a>
+<a href="intent://lampa#Intent;package=ru.lampa.browser;end;">
+  <div class="tile" tabindex="5">
+    <div class="icon">🎬</div>
+    Lampa
+  </div>
+</a>
 
-<a class="btn" href="intent://zona#Intent;package=com.zona;end;">🎥 Zona</a>
+<a href="intent://zona#Intent;package=com.zona;end;">
+  <div class="tile" tabindex="6">
+    <div class="icon">🎥</div>
+    Zona
+  </div>
+</a>
 
 </div>
 
