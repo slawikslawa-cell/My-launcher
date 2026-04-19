@@ -2,105 +2,144 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>TV Launcher</title>
+<title>TV Launcher PRO</title>
 
 <style>
 body {
   margin: 0;
-  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
   font-family: Arial;
   color: white;
+  background: url('https://images.unsplash.com/photo-1527443224154-c4a3942d3acf') no-repeat center center/cover;
 }
 
-h1 {
-  text-align: center;
-  margin: 30px 0;
+/* затемнение */
+.overlay {
+  background: rgba(0,0,0,0.7);
+  height: 100vh;
 }
 
+/* верхняя панель */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  font-size: 22px;
+}
+
+#clock {
+  font-weight: bold;
+}
+
+/* сетка */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  padding: 30px;
+  gap: 30px;
+  padding: 40px;
 }
 
+/* плитки */
 .tile {
-  background: rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.1);
   border-radius: 20px;
   padding: 30px;
   text-align: center;
-  font-size: 20px;
-  transition: 0.2s;
+  transition: 0.25s;
   outline: none;
 }
 
+/* фокус с пульта */
 .tile:focus {
-  transform: scale(1.1);
-  background: rgba(255,255,255,0.2);
-  box-shadow: 0 0 20px #00c3ff;
+  transform: scale(1.15);
+  background: rgba(255,255,255,0.25);
+  box-shadow: 0 0 25px #00e5ff;
+}
+
+/* иконки */
+.tile img {
+  width: 80px;
+  margin-bottom: 15px;
+}
+
+/* текст */
+.tile span {
+  display: block;
+  font-size: 20px;
 }
 
 a {
   text-decoration: none;
   color: white;
 }
-
-.icon {
-  font-size: 50px;
-  margin-bottom: 10px;
-}
 </style>
 </head>
 
 <body>
 
-<h1>📺 My TV Launcher</h1>
+<div class="overlay">
+
+<div class="topbar">
+  <div>📺 My TV</div>
+  <div id="clock"></div>
+</div>
 
 <div class="grid">
 
 <a href="intent://youtube#Intent;package=com.google.android.youtube;end;">
   <div class="tile" tabindex="1">
-    <div class="icon">📺</div>
-    YouTube
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png">
+    <span>YouTube</span>
   </div>
 </a>
 
 <a href="intent://youtube_kids#Intent;package=com.google.android.apps.youtube.kids;end;">
   <div class="tile" tabindex="2">
-    <div class="icon">👶</div>
-    YouTube Kids
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png">
+    <span>YouTube Kids</span>
   </div>
 </a>
 
 <a href="intent://ottplay#Intent;package=com.ottplay.foss;end;">
   <div class="tile" tabindex="3">
-    <div class="icon">📡</div>
-    OTT-Play
+    <img src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png">
+    <span>OTT-Play</span>
   </div>
 </a>
 
 <a href="intent://drmplay#Intent;package=ru.drmplay.app;end;">
   <div class="tile" tabindex="4">
-    <div class="icon">🔐</div>
-    DRM Play
+    <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png">
+    <span>DRM Play</span>
   </div>
 </a>
 
 <a href="intent://lampa#Intent;package=ru.lampa.browser;end;">
   <div class="tile" tabindex="5">
-    <div class="icon">🎬</div>
-    Lampa
+    <img src="https://cdn-icons-png.flaticon.com/512/3659/3659899.png">
+    <span>Lampa</span>
   </div>
 </a>
 
 <a href="intent://zona#Intent;package=com.zona;end;">
   <div class="tile" tabindex="6">
-    <div class="icon">🎥</div>
-    Zona
+    <img src="https://cdn-icons-png.flaticon.com/512/1179/1179120.png">
+    <span>Zona</span>
   </div>
 </a>
 
 </div>
+
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").innerText =
+    now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+}
+setInterval(updateClock, 1000);
+updateClock();
+</script>
 
 </body>
 </html>
